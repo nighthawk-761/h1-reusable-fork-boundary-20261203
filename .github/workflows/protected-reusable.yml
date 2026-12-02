@@ -54,3 +54,14 @@ jobs:
         uses: actions/attest@v4
         with:
           subject-path: h1-comment-attestation.txt
+  write_canary:
+    if: inputs.artifact_text == 'H1_POLICY_WRITE_BLOB_20261203'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Create unreferenced synthetic Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+          H1_MARKER: ${{ inputs.artifact_text }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" -f content="$H1_MARKER" -f encoding=utf-8 --jq '.sha'
