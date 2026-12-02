@@ -1,0 +1,14 @@
+name: H1 owner-authored issue comment caller
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  call_protected:
+    if: github.event.comment.body == 'H1_ISSUE_COMMENT_POC_20261203'
+    uses: nighthawk-761/h1-reusable-fork-boundary-20261203/.github/workflows/protected-reusable.yml@19ef7236430c68dba8d77a735b32439704c9aedd
+    with:
+      artifact_text: ${{ github.event.comment.body }}
