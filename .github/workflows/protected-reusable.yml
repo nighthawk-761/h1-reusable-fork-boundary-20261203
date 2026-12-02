@@ -11,6 +11,8 @@ on:
         required: false
         default: H1_OWNER_DIRECT
         type: string
+  issue_comment:
+    types: [created]
 permissions:
   contents: read
 jobs:

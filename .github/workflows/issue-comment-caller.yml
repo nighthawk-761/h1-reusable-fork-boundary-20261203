@@ -8,7 +8,7 @@ permissions:
   attestations: write
 jobs:
   call_protected:
-    if: github.event.comment.body == 'H1_POLICY_AFTER_BOTH_20261203_0311'
-    uses: nighthawk-761/h1-reusable-fork-boundary-20261203/.github/workflows/protected-reusable.yml@19ef7236430c68dba8d77a735b32439704c9aedd
+    if: github.event.comment.body == 'H1_POLICY_DIRECT_INDIRECT_20261203_0322'
+    uses: ./.github/workflows/protected-reusable.yml
     with:
       artifact_text: ${{ github.event.comment.body }}
