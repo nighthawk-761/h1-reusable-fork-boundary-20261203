@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   baseline:
+    if: github.event.comment.user.login == 'Kodiak-T'
     runs-on: ubuntu-24.04
     steps:
       - run: 'echo "H1_ISSUE_COMMENT_BASELINE actor=${{ github.actor }}"'
