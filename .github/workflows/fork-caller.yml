@@ -3,8 +3,7 @@ on:
   pull_request:
 permissions:
   contents: read
+  id-token: write
 jobs:
-  baseline:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: echo H1_BASELINE_ONLY
+  call_protected:
+    uses: nighthawk-761/h1-reusable-fork-boundary-20261203/.github/workflows/protected-reusable.yml@3d9e1ddff2df0f5ba55a2c37e5beb12ab782ed39
