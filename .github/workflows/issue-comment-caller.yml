@@ -14,3 +14,8 @@ jobs:
       artifact_text: ${{ github.event.comment.body }}
     secrets:
       H1_POLICY_CANARY: ${{ secrets.H1_POLICY_CANARY }}
+  call_untrusted_attest:
+    if: github.event.comment.user.login == 'Kodiak-T' && startsWith(github.event.comment.body, 'H1_POLICY_ATTEST:')
+    uses: ./.github/workflows/protected-reusable.yml
+    with:
+      artifact_text: ${{ github.event.comment.body }}
