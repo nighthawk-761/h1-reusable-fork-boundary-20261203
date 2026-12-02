@@ -1,7 +1,16 @@
 name: H1 protected reusable fork control
 on:
   workflow_call:
+    inputs:
+      artifact_text:
+        required: true
+        type: string
   workflow_dispatch:
+    inputs:
+      artifact_text:
+        required: false
+        default: H1_OWNER_DIRECT
+        type: string
 permissions:
   contents: read
 jobs:
@@ -28,3 +37,18 @@ jobs:
           selected = {key: claims.get(key) for key in ('actor', 'event_name', 'repository', 'ref', 'sub', 'job_workflow_ref')}
           print(json.dumps(selected, sort_keys=True))
           PY
+  attest:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Create harmless comment artifact
+        env:
+          H1_ARTIFACT_TEXT: ${{ inputs.artifact_text }}
+        run: printf '%s\n' "$H1_ARTIFACT_TEXT" > h1-comment-attestation.txt
+      - name: Attest harmless comment artifact
+        uses: actions/attest@v4
+        with:
+          subject-path: h1-comment-attestation.txt
