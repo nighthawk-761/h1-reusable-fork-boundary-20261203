@@ -65,3 +65,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           H1_MARKER: ${{ inputs.artifact_text }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/git/blobs" -f content="$H1_MARKER" -f encoding=utf-8 --jq '.sha'
+  environment_canary:
+    if: inputs.artifact_text == 'H1_POLICY_ENV_SECRET_20261203'
+    runs-on: ubuntu-24.04
+    environment: h1-policy-env
+    permissions:
+      contents: read
+    steps:
+      - name: Check presence without logging secret
+        env:
+          H1_CANARY: ${{ secrets.H1_POLICY_CANARY }}
+        run: |
+          if [ -n "$H1_CANARY" ]; then
+            echo 'H1_ENV_CANARY_PRESENT=true'
+          else
+            echo 'H1_ENV_CANARY_PRESENT=false'
+          fi
