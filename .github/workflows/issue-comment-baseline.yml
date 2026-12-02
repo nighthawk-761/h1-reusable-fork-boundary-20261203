@@ -1,0 +1,11 @@
+name: H1 issue comment event baseline
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'echo "H1_ISSUE_COMMENT_BASELINE actor=${{ github.actor }}"'
