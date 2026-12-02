@@ -8,7 +8,7 @@ permissions:
   attestations: write
 jobs:
   call_protected:
-    if: github.event.comment.body == 'H1_POLICY_WRITE_BLOB_20261203' || github.event.comment.body == 'H1_POLICY_ENV_SECRET_PASSED_20261203'
+    if: github.event.comment.user.login == 'Kodiak-T' && (github.event.comment.body == 'H1_POLICY_WRITE_BLOB_20261203' || github.event.comment.body == 'H1_POLICY_ENV_SECRET_PASSED_20261203')
     uses: ./.github/workflows/protected-reusable.yml
     with:
       artifact_text: ${{ github.event.comment.body }}
