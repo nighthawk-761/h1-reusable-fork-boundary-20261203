@@ -19,7 +19,7 @@ jobs:
   marker:
     runs-on: ubuntu-24.04
     steps:
-      - run: 'echo "H1_PROTECTED_REUSABLE_RAN actor=${{ github.actor }} event=${{ github.event_name }}"'
+      - run: 'echo "H1_PROTECTED_REUSABLE_RAN actor=${{ github.actor }} event=${{ github.event_name }} comment=${{ github.event.comment.id }}"'
   oidc:
     runs-on: ubuntu-24.04
     permissions:
